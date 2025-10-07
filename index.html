@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: white;
+            display: flex;
+
+        }
+        .Rec{
+            background-color: white;
+            height: 600px;
+            width: 700px;
+            margin: 20px auto;
+            border: 2px solid rgb(232, 228, 228);
+        }
+        img{
+            width: 130px;
+            height: 130px;
+        }
+        .read{
+             background-color: #ffcc01;
+            height: 40px;
+            width: 650px;
+            display: flex;
+            margin-top: 20px;
+            margin-left: 25px;
+        }
+        button{
+            height: 50px;
+            gap: 10px;
+            width: 180px;
+            background-color: snow;
+        }
+        input{
+            width: 350px;
+            height: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="Rec">
+        <div style=" width: 570px; height: 150px; margin-top: 15px; margin-left: 60px;gap: 15px;display: flex;">
+        <img  src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/MTN_Logo.svg/2048px-MTN_Logo.svg.png" alt="mtn logo">
+        <img src="https://independent.ng/wp-content/uploads/Glo-Logo-e1706129165933.jpeg" alt="glo logo">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Airtel_logo-01.png/1200px-Airtel_logo-01.png" alt="airtel logo">
+        <img src="https://cdn.punchng.com/wp-content/uploads/2017/07/19170207/9Mobile-Telecom-Logo.jpg" alt="9Mobile logo">
+        </div>
+        <div class="read">
+            <div></div>
+        </div>
+        <div style=" width: 550px; height: 160px; margin-top: 10px; margin-left: 100px;">
+        <div>
+        <button class="amount-btn" onclick="selectAmount(50)">50.00</button>
+        <button class="amount-btn" onclick="selectAmount(100)">100.00</button>
+        <button class="amount-btn" onclick="selectAmount(200)">200.00</button>
+        </div>
+        <div style="margin-top: 20px;">
+        <button class="amount-btn" onclick="selectAmount(500)">500.00</button>
+        <button class="amount-btn" onclick="selectAmount(1000)">1000.00</button>
+        <button class="amount-btn" onclick="selectAmount(2000)">2000.00</button>
+        </div>
+        </div>
+        <div style="width: 650px; height: 60px; gap: 5px; margin-left: 20px; display: flex;" class="inp">
+        <input type="text" id="number" placeholder="Enter phone number">
+            <input type="text" id="amount" placeholder="Enter amount">
+        </div>
+        <div style=" display: flex; justify-content: space-between; margin-left: 10px; ">
+        <button style="width: 120px; height: 40px; border-radius: 7px; background-color: #11569F; border: none; color: white;" onclick="recharge()">Generate Card</button>
+        <button style="width: 120px; margin-right: 10px; border-radius: 7px; height: 40px; background-color: #11569f; border: none; color: white;" onclick="loadCard()">Load Card</button>
+        </div>
+    </div>
+</body>
+    <script>
+        function recharge() {
+            let number = document.getElementById('number').value.trim();
+            let amount = document.getElementById('amount').value.trim();
+
+            if (!number || !amount) {
+                alert('All fields are mandatory');
+            } else {
+                console.log(number);
+                console.log(amount);
+            }
+        }
+
+        function loadCard() {
+            // Add your load card logic here
+            console.log("Load card button clicked");
+        }
+
+        function selectAmount(amount) {
+            document.getElementById('amount').value = amount;
+            console.log(`Selected amount: ${amount}`);
+        }
+    </script>
+</html>
